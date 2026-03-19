@@ -1,4 +1,3 @@
-// components/DashboardLayout.tsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -21,7 +20,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <div className="flex h-screen overflow-hidden">
-      {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
@@ -29,7 +27,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         />
       )}
 
-      {/* Sidebar */}
       <div
         className={`
           fixed lg:static inset-y-0 left-0 z-50
@@ -40,7 +37,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <Sidebar />
       </div>
 
-      {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
         <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
 

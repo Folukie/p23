@@ -28,7 +28,6 @@ export default function TopCustomers() {
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col gap-5 row-span-2">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <h2
           className="text-lg font-bold text-gray-900"
@@ -51,7 +50,6 @@ export default function TopCustomers() {
         </button>
       </div>
 
-      {/* Donut rings */}
       <div className="flex items-center justify-center">
         <div className="relative w-[220px] h-[220px]">
           <svg width="220" height="220" viewBox="0 0 220 220">
@@ -61,7 +59,6 @@ export default function TopCustomers() {
               const offset = circ - (c.pct / 100) * circ;
               return (
                 <g key={i}>
-                  {/* Track */}
                   <circle
                     cx="110"
                     cy="110"
@@ -70,7 +67,6 @@ export default function TopCustomers() {
                     stroke="#f0f0f0"
                     strokeWidth={STROKE}
                   />
-                  {/* Progress */}
                   <circle
                     cx="110"
                     cy="110"
@@ -91,7 +87,6 @@ export default function TopCustomers() {
             })}
           </svg>
 
-          {/* Center label */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span
               className="text-4xl font-black text-gray-900"
@@ -103,7 +98,6 @@ export default function TopCustomers() {
         </div>
       </div>
 
-      {/* Legend */}
       <div className="flex items-center justify-center gap-5 flex-wrap">
         {customers.map((c, i) => (
           <div
@@ -121,7 +115,6 @@ export default function TopCustomers() {
         ))}
       </div>
 
-      {/* Customer list */}
       <div className="flex flex-col gap-2">
         {customers.map((c, i) => (
           <div
@@ -132,7 +125,6 @@ export default function TopCustomers() {
             onMouseEnter={() => setHovered(i)}
             onMouseLeave={() => setHovered(null)}
           >
-            {/* Avatar */}
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center text-xl flex-shrink-0"
               style={{

@@ -20,7 +20,6 @@ export default function RevenueChart() {
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col gap-4">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <h2
           className="text-lg font-bold text-gray-900"
@@ -43,16 +42,13 @@ export default function RevenueChart() {
         </button>
       </div>
 
-      {/* Chart */}
       <div className="relative flex items-end gap-3 h-44 pt-8">
-        {/* Y axis labels */}
         <div className="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-xs text-gray-400">
           <span>300$</span>
           <span>200$</span>
           <span>100$</span>
         </div>
 
-        {/* Bars */}
         <div className="flex items-end gap-2.5 flex-1 ml-8 h-full pb-6">
           {data.map((item, i) => {
             const isActive = hovered === i;
@@ -65,7 +61,6 @@ export default function RevenueChart() {
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(3)}
               >
-                {/* Tooltip */}
                 {isActive && (
                   <div
                     className="absolute -top-1 left-1/2 -translate-x-1/2 text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap z-10"
@@ -75,7 +70,6 @@ export default function RevenueChart() {
                   </div>
                 )}
 
-                {/* Bar */}
                 <div
                   className="w-full rounded-xl transition-all duration-300 cursor-pointer"
                   style={{
@@ -85,7 +79,6 @@ export default function RevenueChart() {
                   }}
                 />
 
-                {/* Day label */}
                 <span
                   className="text-xs absolute -bottom-0 text-gray-500"
                   style={{ fontFamily: "'Poppins', sans-serif" }}

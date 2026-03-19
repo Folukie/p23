@@ -1,4 +1,3 @@
-// components/DashboardStats.tsx
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
@@ -6,7 +5,6 @@ import { ArrowUpRight } from "lucide-react";
 export default function DashboardStats() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-      {/* Total Leads */}
       <div className="bg-gray-100 rounded-2xl p-4 lg:p-6 shadow-sm">
         <div className="flex justify-between items-center mb-3 lg:mb-4">
           <p className="text-gray-600 font-medium text-sm lg:text-base">
@@ -37,7 +35,6 @@ export default function DashboardStats() {
         </div>
       </div>
 
-      {/* Leads Pipeline */}
       <div className="bg-gray-100 rounded-2xl p-4 lg:p-6 shadow-sm">
         <div className="flex justify-between items-center mb-4 lg:mb-6">
           <p className="text-gray-600 font-medium text-sm lg:text-base">
@@ -69,7 +66,6 @@ export default function DashboardStats() {
         </div>
       </div>
 
-      {/* Total Sales */}
       <div className="bg-gray-100 rounded-2xl p-4 lg:p-6 shadow-sm flex flex-col justify-between">
         <div>
           <div className="flex justify-between items-center mb-3 lg:mb-4">

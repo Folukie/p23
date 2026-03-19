@@ -7,7 +7,6 @@ export default function RetentionRate() {
   const value = 58;
   const maxValue = 100;
 
-  // Semicircle gauge - SVG arc math
   const cx = 120;
   const cy = 110;
   const r = 80;
@@ -31,7 +30,6 @@ export default function RetentionRate() {
     return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}`;
   };
 
-  // Needle
   const needleAngle = valueAngle;
   const needleLen = 68;
   const nx = cx + needleLen * Math.cos(toRad(needleAngle));
@@ -39,7 +37,6 @@ export default function RetentionRate() {
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col">
-      {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <h2
           className="text-lg font-bold text-gray-900"
@@ -62,11 +59,9 @@ export default function RetentionRate() {
         </button>
       </div>
 
-      {/* Gauge */}
       <div className="flex items-center justify-center flex-1">
         <div className="relative">
           <svg width="240" height="130" viewBox="0 0 240 130">
-            {/* Track */}
             <path
               d={arcPath(startAngle, endAngle, r, 16)}
               fill="none"
@@ -74,7 +69,6 @@ export default function RetentionRate() {
               strokeWidth="18"
               strokeLinecap="round"
             />
-            {/* Value arc */}
             <path
               d={arcPath(startAngle, valueAngle, r, 16)}
               fill="none"
@@ -82,7 +76,6 @@ export default function RetentionRate() {
               strokeWidth="18"
               strokeLinecap="round"
             />
-            {/* Needle */}
             <line
               x1={cx}
               y1={cy}
@@ -95,7 +88,6 @@ export default function RetentionRate() {
             <circle cx={cx} cy={cy} r="6" fill="#111827" />
           </svg>
 
-          {/* Value label */}
           <div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 text-5xl font-black text-gray-900"
             style={{ fontFamily: "'Poppins', sans-serif" }}

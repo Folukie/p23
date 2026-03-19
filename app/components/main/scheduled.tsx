@@ -18,7 +18,6 @@ export default function ScheduledMeetings() {
           "linear-gradient(135deg, #0f2027 0%, #0d1f1e 50%, #0a1a14 100%)",
       }}
     >
-      {/* Header */}
       <div className="flex items-center justify-between">
         <h3
           className="text-white/80 text-sm font-semibold"
@@ -41,19 +40,16 @@ export default function ScheduledMeetings() {
         </button>
       </div>
 
-      {/* Meeting cards */}
       <div className="flex flex-col gap-3">
         {meetings.map((m, i) => (
           <div
             key={i}
             className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm"
           >
-            {/* Avatar */}
             <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-xl flex-shrink-0">
               {m.emoji}
             </div>
 
-            {/* Info */}
             <div className="flex-1">
               <p
                 className="text-sm font-bold text-gray-900"
@@ -64,7 +60,6 @@ export default function ScheduledMeetings() {
               <p className="text-xs text-gray-400">{m.role}</p>
             </div>
 
-            {/* Actions */}
             <div className="flex items-center gap-2">
               <button className="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:border-red-300 hover:text-red-400 transition-colors">
                 <svg

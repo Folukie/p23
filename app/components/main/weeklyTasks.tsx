@@ -16,7 +16,6 @@ export default function WeeklyTasks() {
         Weekly Tasks
       </h2>
 
-      {/* Stats row */}
       <div className="flex gap-10 mt-4">
         <div>
           <p
@@ -40,7 +39,6 @@ export default function WeeklyTasks() {
         </div>
       </div>
 
-      {/* Badge */}
       <div className="mt-6 inline-flex">
         <div className="flex items-center gap-2 bg-white/10 hover:bg-white/15 transition-colors border border-white/20 text-white text-sm font-medium px-4 py-2.5 rounded-full w-fit">
           <svg

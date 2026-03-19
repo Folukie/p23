@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-/* ─── Icons ─────────────────────────────────────────────────── */
-
 const OverviewIcon = () => (
   <svg
     width="20"
@@ -99,18 +97,14 @@ const ChevronRight = () => (
   </svg>
 );
 
-/* ─── Metric Ring ────────────────────────────────────────────── */
-
 const MetricRing = () => {
   const cx = 80,
     cy = 80,
     r = 62;
   const circ = 2 * Math.PI * r;
-  // 270° arc starting at 135° (bottom-left), going clockwise
   const arcLen = circ * 0.75;
   const startDeg = 135;
   const toRad = (d: number) => (d * Math.PI) / 180;
-  // Red dot at arc start position
   const dotAngle = toRad(startDeg - 90);
   const dotX = cx + r * Math.cos(dotAngle);
   const dotY = cy + r * Math.sin(dotAngle);
@@ -122,7 +116,6 @@ const MetricRing = () => {
       viewBox="0 0 160 160"
       className="absolute inset-0"
     >
-      {/* Track */}
       <circle
         cx={cx}
         cy={cy}
@@ -134,7 +127,6 @@ const MetricRing = () => {
         strokeLinecap="round"
         transform={`rotate(${startDeg} ${cx} ${cy})`}
       />
-      {/* Teal arc — 82% of track */}
       <circle
         cx={cx}
         cy={cy}
@@ -146,7 +138,6 @@ const MetricRing = () => {
         strokeLinecap="round"
         transform={`rotate(${startDeg} ${cx} ${cy})`}
       />
-      {/* Coral arc — tail 18% */}
       <circle
         cx={cx}
         cy={cy}
@@ -159,13 +150,10 @@ const MetricRing = () => {
         strokeLinecap="round"
         transform={`rotate(${startDeg} ${cx} ${cy})`}
       />
-      {/* Red dot */}
       <circle cx={dotX} cy={dotY} r="5.5" fill="#e03030" />
     </svg>
   );
 };
-
-/* ─── Sidebar ────────────────────────────────────────────────── */
 
 export default function Sidebar() {
   const [active, setActive] = useState("overview");
@@ -188,11 +176,9 @@ export default function Sidebar() {
         padding: "28px 16px 28px 16px",
       }}
     >
-      {/* ── Mobile Close Button ── */}
       <div className="flex justify-end mb-4 lg:hidden">
         <button
           onClick={() => {
-            // This will be handled by the parent component
             const event = new CustomEvent("closeSidebar");
             window.dispatchEvent(event);
           }}
@@ -202,7 +188,6 @@ export default function Sidebar() {
         </button>
       </div>
 
-      {/* ── Logo ── */}
       <div className="flex items-center gap-2.5 mb-8 px-2">
         <div
           className="flex items-center justify-center rounded-full"
@@ -234,7 +219,6 @@ export default function Sidebar() {
         </span>
       </div>
 
-      {/* ── Nav ── */}
       <nav
         style={{
           flex: 1,
@@ -243,7 +227,6 @@ export default function Sidebar() {
           gap: "2px",
         }}
       >
-        {/* Overview */}
         <button
           onClick={() => setActive("overview")}
           className="flex items-center gap-3 w-full transition-all duration-150"
@@ -277,7 +260,6 @@ export default function Sidebar() {
           </span>
         </button>
 
-        {/* CRM */}
         <button
           onClick={() => {
             setActive("crm");
@@ -315,7 +297,6 @@ export default function Sidebar() {
           </span>
         </button>
 
-        {/* Divider */}
         <div
           style={{
             height: "1px",
@@ -324,7 +305,6 @@ export default function Sidebar() {
           }}
         />
 
-        {/* Sub-items */}
         <div
           style={{
             overflow: "hidden",
@@ -373,7 +353,6 @@ export default function Sidebar() {
         </div>
       </nav>
 
-      {/* ── Customer Metric Card ── */}
       <div
         style={{
           borderRadius: "20px",
@@ -383,7 +362,6 @@ export default function Sidebar() {
           marginTop: "16px",
         }}
       >
-        {/* Header row */}
         <div
           className="flex items-start justify-between"
           style={{ marginBottom: "8px" }}
