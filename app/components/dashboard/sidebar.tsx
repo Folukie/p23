@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { X } from "lucide-react";
 
 /* ─── Icons ─────────────────────────────────────────────────── */
 
@@ -187,6 +188,20 @@ export default function Sidebar() {
         padding: "28px 16px 28px 16px",
       }}
     >
+      {/* ── Mobile Close Button ── */}
+      <div className="flex justify-end mb-4 lg:hidden">
+        <button
+          onClick={() => {
+            // This will be handled by the parent component
+            const event = new CustomEvent("closeSidebar");
+            window.dispatchEvent(event);
+          }}
+          className="p-2 rounded-md hover:bg-gray-700 transition-colors"
+        >
+          <X className="h-5 w-5 text-white" />
+        </button>
+      </div>
+
       {/* ── Logo ── */}
       <div className="flex items-center gap-2.5 mb-8 px-2">
         <div

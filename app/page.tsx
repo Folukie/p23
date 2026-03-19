@@ -10,17 +10,17 @@ export default function DashboardPage() {
   return (
     <DashboardLayout>
       <DashboardStats />
-      <div className="grid grid-cols-3 gap-4 max-w-[1200px] mx-auto">
-        <div className="col-span-2 grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-[1200px] mx-auto">
+        <div className="col-span-1 lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <RevenueChart />
           <RetentionRate />
         </div>
 
-        <div className="row-span-2">
+        <div className="row-span-1 lg:row-span-2">
           <TopCustomers />
         </div>
 
-        <div className="col-span-2 grid grid-cols-2 gap-4">
+        <div className="col-span-1 lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <WeeklyTasks />
           <ScheduledMeetings />
         </div>
